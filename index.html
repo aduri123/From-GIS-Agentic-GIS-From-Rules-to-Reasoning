@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>From GIS Automation to Agentic GIS — From Rules to Reasoning (Clean)</title>
+  <style>
+    :root{
+      --bg1:#0a2b5e; /* Esri deep blue */
+      --bg2:#0e5fb3; /* Esri bright blue */
+      --muted:#cfe3ff;
+      --text:#e6f0ff;
+      --panel:#0f2f66;
+      --panel2:#0e3a73;
+      --shadow: 0 6px 24px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));font-family:Inter, Segoe UI, Roboto, Arial, sans-serif;color:var(--text);}
+    .wrap{height:100%;display:grid;place-items:center;padding:10px;}
+    /* Fixed 16:9 canvas to avoid any scrolling */
+    .stage{width:min(1600px,96vw);aspect-ratio:16/9;position:relative;box-shadow:var(--shadow);border-radius:18px;background:radial-gradient(1200px 480px at 50% -10%, rgba(49,163,255,.22), transparent 65%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));}
+    .pad{position:absolute;inset:16px 16px 16px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;}
+    h1{margin:0;font-weight:800;letter-spacing:.2px;font-size:36px}
+    .subtitle{font-size:14px;color:var(--muted);display:none} /* removed per user */
+    /* Table */
+    .board{flex:1;display:grid;grid-template-columns:220px 1fr 1fr;gap:10px;align-content:start;overflow:hidden;}
+    .hdr{background:linear-gradient(180deg,#0c2e66,#0b3e8c);padding:10px 12px;border-radius:12px;font-weight:800}
+    .aspect{background:linear-gradient(180deg,#0b2a59,#0b2f62);padding:12px;border-radius:12px;font-weight:800;opacity:.95}
+    .cell{background:linear-gradient(180deg,#0f315f,#0e3a73);padding:12px 14px;border-radius:12px;line-height:1.28;font-size:16px}
+    .row{display:contents}
+    .bul{margin:0 0 0 1.1em;padding:0;list-style:disc}
+    .bul li{margin:4px 0}
+    /* Fit strategy: if space is tight, gently scale content down so no scroll appears */
+    .fit{transform-origin: top left;}
+    @media (max-width: 1200px){
+      h1{font-size:28px}
+      .board{grid-template-columns:190px 1fr 1fr;}
+      .cell{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+      <div class="pad">
+        <h1>From GIS Automation to Agentic GIS — From Rules to Reasoning</h1>
+
+        <div class="board fit" role="table" aria-label="Today vs Agentic GIS">
+          <div class="hdr" role="columnheader">Aspect</div>
+          <div class="hdr" role="columnheader">Today — GIS Automation</div>
+          <div class="hdr" role="columnheader">Agentic GIS — What’s New</div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Interaction</div>
+            <div class="cell"><ul class="bul"><li>Forms &amp; scripts</li><li>Fixed filters</li><li>Dashboards</li></ul></div>
+            <div class="cell"><ul class="bul"><li>Ask in natural language</li><li>Agents plan steps</li><li>Agents call tools</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Reasoning</div>
+            <div class="cell"><ul class="bul"><li>Predefined rules</li><li>Geoprocessing models</li></ul></div>
+            <div class="cell"><ul class="bul"><li>LLM reasoning</li><li>Policy/by‑law interpretation</li><li>Traceable steps</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Workflow</div>
+            <div class="cell"><ul class="bul"><li>Single‑app automation</li><li>One model/script per task</li></ul></div>
+            <div class="cell"><ul class="bul"><li>Multi‑agent orchestration</li><li>Cross‑app flows: Permit/Registry/EO/Environment</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Data Context</div>
+            <div class="cell"><ul class="bul"><li>Static layers</li><li>Single‑system APIs</li></ul></div>
+            <div class="cell"><ul class="bul"><li>Semantic retrieval (RAG)</li><li>Knowledge Graph: parcels ↔ zones ↔ owners</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Action</div>
+            <div class="cell"><ul class="bul"><li>Manual hand‑offs</li><li>Scheduled jobs</li></ul></div>
+            <div class="cell"><ul class="bul"><li>Agents execute: ArcGIS API / ArcPy</li><li>Workflow Manager jobs</li><li>Trigger side‑car APIs</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Learning</div>
+            <div class="cell"><ul class="bul"><li>No feedback loop</li></ul></div>
+            <div class="cell"><ul class="bul"><li>SPAR Reflect write‑back</li><li>Results into ArcGIS Knowledge</li><li>Prompts / rules improve</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Governance</div>
+            <div class="cell"><ul class="bul"><li>Every system has its own separate user roles</li><li>Permissions don’t transfer between systems</li></ul></div>
+            <div class="cell"><ul class="bul"><li>Users + agents each have controlled permissions</li><li>Secure tokens decide what an agent is allowed to do</li><li>Every action is logged for review</li></ul></div>
+          </div>
+
+          <div class="row">
+            <div class="aspect" role="rowheader">Outcome</div>
+            <div class="cell"><ul class="bul"><li>Maps</li><li>Reports</li></ul></div>
+            <div class="cell"><ul class="bul"><li>Evidence‑based decisions</li><li>Maps + reasoning trace + compliance status</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
